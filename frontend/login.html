@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Login — Hotel Grand Management System</title>
+  <meta name="description" content="Secure login for Hotel Grand Management System. Admin and Staff access."/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    body { background: #F0F4F8; min-height: 100vh; display: flex; align-items: center; justify-content: center; }
+    .login-page { display: grid; grid-template-columns: 1fr 1fr; min-height: 100vh; width: 100%; }
+    /* Left Panel */
+    .login-left {
+      background: linear-gradient(160deg, #0D47A1 0%, #1565C0 50%, #0288D1 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2.5rem;
+      position: relative;
+      overflow: hidden;
+      color: #fff;
+    }
+    .login-left::before {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: rgba(255,255,255,.04);
+      border-radius: 50%;
+      top: -100px; right: -100px;
+    }
+    .login-left::after {
+      content: '';
+      position: absolute;
+      width: 300px; height: 300px;
+      background: rgba(255,255,255,.04);
+      border-radius: 50%;
+      bottom: -80px; left: -80px;
+    }
+    .ll-content { position: relative; z-index: 1; text-align: center; max-width: 380px; }
+    .ll-logo { font-size: 4rem; margin-bottom: 1.25rem; }
+    .ll-title { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 800; margin-bottom: .75rem; }
+    .ll-subtitle { font-size: .95rem; opacity: .75; margin-bottom: 2.5rem; line-height: 1.7; }
+    .ll-features { display: flex; flex-direction: column; gap: .75rem; text-align: left; }
+    .ll-feat { display: flex; align-items: center; gap: .75rem; font-size: .875rem; opacity: .85; }
+    .ll-feat .dot { width: 8px; height: 8px; border-radius: 50%; background: #90CAF9; flex-shrink: 0; }
+    .ll-footer { margin-top: 2.5rem; font-size: .8rem; opacity: .5; }
+    /* Right Panel */
+    .login-right {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      background: #fff;
+    }
+    .login-box { width: 100%; max-width: 420px; }
+    .login-header { margin-bottom: 2rem; }
+    .login-header h2 { font-family: 'Poppins', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--text-primary); }
+    .login-header p { font-size: .875rem; color: var(--text-secondary); margin-top: .3rem; }
+    /* Role selector */
+    .role-selector { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-bottom: 1.5rem; }
+    .role-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .4rem;
+      padding: .9rem 1rem;
+      border: 2px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--bg);
+      cursor: pointer;
+      transition: var(--transition);
+      color: var(--text-secondary);
+      font-size: .85rem;
+      font-weight: 600;
+    }
+    .role-btn .role-icon { font-size: 1.6rem; }
+    .role-btn:hover { border-color: var(--accent-light); background: var(--border-light); }
+    .role-btn.selected { border-color: var(--primary); background: var(--border-light); color: var(--primary); }
+    /* Form */
+    .login-form { display: flex; flex-direction: column; gap: .25rem; }
+    .form-group { margin-bottom: 1.1rem; }
+    .input-icon-wrap { position: relative; }
+    .input-icon-wrap .icon { position: absolute; left: .9rem; top: 50%; transform: translateY(-50%); font-size: .95rem; color: var(--text-muted); }
+    .input-icon-wrap .form-control { padding-left: 2.5rem; }
+    .input-icon-wrap .toggle-pw { position: absolute; right: .9rem; top: 50%; transform: translateY(-50%); font-size: .9rem; cursor: pointer; color: var(--text-muted); background: none; border: none; }
+    .forgot-link { font-size: .82rem; color: var(--primary); text-align: right; display: block; margin-top: -.5rem; margin-bottom: .75rem; }
+    .forgot-link:hover { text-decoration: underline; }
+    .btn-login-submit { width: 100%; padding: .85rem; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--primary-light), var(--primary-dark)); color: #fff; border: none; font-size: 1rem; font-weight: 700; cursor: pointer; transition: var(--transition); box-shadow: 0 4px 15px rgba(21,101,192,.35); }
+    .btn-login-submit:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(21,101,192,.5); }
+    .btn-login-submit:disabled { opacity: .7; transform: none; }
+    .demo-creds { background: var(--border-light); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: .85rem 1rem; margin-top: 1.25rem; font-size: .8rem; color: var(--text-secondary); }
+    .demo-creds strong { color: var(--primary); display: block; margin-bottom: .3rem; }
+    .demo-creds .cred-pair { display: flex; justify-content: space-between; margin-bottom: .2rem; }
+    .error-msg { display: none; background: #FFEBEE; border: 1px solid var(--danger-light); color: var(--danger); border-radius: var(--radius-sm); padding: .65rem 1rem; font-size: .85rem; margin-bottom: 1rem; align-items: center; gap: .5rem; }
+    .error-msg.show { display: flex; }
+    .divider { text-align: center; color: var(--text-muted); font-size: .82rem; margin: 1.1rem 0; position: relative; }
+    .divider::before, .divider::after { content: ''; position: absolute; top: 50%; width: 40%; height: 1px; background: var(--border); }
+    .divider::before { left: 0; }
+    .divider::after { right: 0; }
+    .back-home { text-align: center; margin-top: 1.25rem; font-size: .82rem; color: var(--text-muted); }
+    .back-home a { color: var(--primary); font-weight: 600; }
+    /* Responsive */
+    @media (max-width: 768px) {
+      .login-page { grid-template-columns: 1fr; }
+      .login-left { display: none; }
+      .login-right { min-height: 100vh; }
+    }
+  </style>
+</head>
+<body>
+<div class="login-page">
+  <!-- Left Panel -->
+  <div class="login-left">
+    <div class="ll-content">
+      <div class="ll-logo">🏨</div>
+      <h1 class="ll-title">Hotel Grand</h1>
+      <p class="ll-subtitle">A complete hotel management system to streamline operations, bookings, and guest experiences.</p>
+      <div class="ll-features">
+        <div class="ll-feat"><span class="dot"></span> Real-time room availability tracking</div>
+        <div class="ll-feat"><span class="dot"></span> Automated billing & invoice generation</div>
+        <div class="ll-feat"><span class="dot"></span> Comprehensive customer management</div>
+        <div class="ll-feat"><span class="dot"></span> Daily & monthly revenue reports</div>
+        <div class="ll-feat"><span class="dot"></span> Multi-payment method support</div>
+      </div>
+      <div class="ll-footer">© 2026 Hotel Grand — Final Year Project</div>
+    </div>
+  </div>
+
+  <!-- Right Panel -->
+  <div class="login-right">
+    <div class="login-box">
+      <div class="login-header">
+        <h2>Welcome Back! 👋</h2>
+        <p>Login to access the Hotel Management System</p>
+      </div>
+
+      <!-- Role Selector -->
+      <div class="role-selector">
+        <button class="role-btn selected" id="role-admin" onclick="selectRole('Admin')">
+          <span class="role-icon">👑</span>Admin
+        </button>
+        <button class="role-btn" id="role-customer" onclick="selectRole('Customer')">
+          <span class="role-icon">👤</span>Customer
+        </button>
+      </div>
+
+      <!-- Error Message -->
+      <div class="error-msg" id="error-msg">
+        <span>⚠️</span><span id="error-text">Invalid credentials. Please try again.</span>
+      </div>
+
+      <!-- Login Form -->
+      <form class="login-form" id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label">Username</label>
+          <div class="input-icon-wrap">
+            <span class="icon">👤</span>
+            <input type="text" id="username" class="form-control" placeholder="Enter username" required autocomplete="username"/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Password</label>
+          <div class="input-icon-wrap">
+            <span class="icon">🔒</span>
+            <input type="password" id="password" class="form-control" placeholder="Enter password" required autocomplete="current-password"/>
+            <button type="button" class="toggle-pw" onclick="togglePassword()">👁️</button>
+          </div>
+        </div>
+        <a href="#" class="forgot-link" onclick="alert('For demo: use credentials below')">Forgot Password?</a>
+        <button type="submit" class="btn-login-submit" id="submit-btn">
+          🚀 Login to Dashboard
+        </button>
+      </form>
+
+      <!-- Demo Credentials -->
+      <div class="demo-creds">
+        <strong>🔑 Demo Credentials</strong>
+        <div class="cred-pair"><span>Admin:</span><span><strong>admin</strong> / admin123</span></div>
+        <div class="cred-pair"><span>Customer:</span><span><strong>customer</strong> / customer123</span></div>
+      </div>
+
+      <div class="back-home">
+        <a href="index.html">← Back to Home</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script>
+  let selectedRole = 'Admin';
+
+  // If already logged in, redirect
+  const loggedInUser = Auth.getUser();
+  if (loggedInUser) {
+    if (loggedInUser.role === 'Admin') {
+      window.location.href = 'dashboard.html';
+    } else {
+      window.location.href = 'customer_dashboard.html';
+    }
+  }
+
+  function selectRole(role) {
+    selectedRole = role;
+    document.getElementById('role-admin').classList.toggle('selected', role === 'Admin');
+    document.getElementById('role-customer').classList.toggle('selected', role === 'Customer');
+    // Pre-fill demo credentials
+    if (role === 'Admin') {
+      document.getElementById('username').value = 'admin';
+      document.getElementById('password').value = 'admin123';
+    } else {
+      document.getElementById('username').value = 'customer';
+      document.getElementById('password').value = 'customer123';
+    }
+  }
+
+  function togglePassword() {
+    const pw = document.getElementById('password');
+    pw.type = pw.type === 'password' ? 'text' : 'password';
+  }
+
+  function handleLogin(e) {
+    e.preventDefault();
+    const btn = document.getElementById('submit-btn');
+    const errDiv = document.getElementById('error-msg');
+    const errText = document.getElementById('error-text');
+    btn.textContent = '⏳ Logging in...';
+    btn.disabled = true;
+    errDiv.classList.remove('show');
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value;
+
+    setTimeout(() => {
+      const user = Auth.login(username, password);
+      if (user) {
+        Toast.success('Login successful! Redirecting...');
+        setTimeout(() => {
+          if (user.role === 'Admin') {
+            window.location.href = 'dashboard.html';
+          } else {
+            window.location.href = 'customer_dashboard.html';
+          }
+        }, 700);
+      } else {
+        errText.textContent = 'Invalid username or password. Please check your credentials.';
+        errDiv.classList.add('show');
+        btn.textContent = '🚀 Login to Dashboard';
+        btn.disabled = false;
+      }
+    }, 800);
+  }
+
+  // Pre-fill admin by default
+  document.getElementById('username').value = 'admin';
+  document.getElementById('password').value = 'admin123';
+</script>
+</body>
+</html>

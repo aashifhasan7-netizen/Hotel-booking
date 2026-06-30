@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Portal — Hotel Grand</title>
+  <meta name="description" content="View bookings, pay invoices, send support messages, and book rooms online."/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <style>
+    /* Premium Styling Extensions */
+    .cust-tab-content { display: none; }
+    .cust-tab-content.active { display: block; }
+    
+    .status-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+    .status-dot.unread { background: #F57F17; }
+    .status-dot.resolved { background: #4CAF50; }
+    
+    .payment-badge { display: inline-block; padding: 2px 10px; border-radius: 20px; font-size: .75rem; font-weight: 600; }
+    .payment-badge.Paid { background: #E8F5E9; color: #2E7D32; }
+    .payment-badge.Pending { background: #FFEBEE; color: #C62828; }
+    .payment-badge.Partial { background: #FFF8E1; color: #F57F17; }
+
+    /* Support message list style */
+    .support-card { background: #fff; border-radius: 12px; border: 1px solid var(--border); padding: 1.2rem; margin-bottom: 1rem; position: relative; }
+    .support-meta { display: flex; justify-content: space-between; font-size: .8rem; color: var(--text-secondary); margin-bottom: .4rem; }
+    .support-subject { font-weight: 700; color: var(--text-primary); margin-bottom: .4rem; font-size: .95rem; }
+    .support-body { font-size: .88rem; color: var(--text-dark); line-height: 1.5; white-space: pre-wrap; }
+    .support-reply { background: #E8F5E9; border-left: 3px solid #2E7D32; border-radius: 6px; padding: .75rem 1rem; margin-top: .8rem; font-size: .85rem; }
+    .support-reply-label { font-weight: 700; color: #2E7D32; font-size: .75rem; text-transform: uppercase; margin-bottom: .2rem; }
+
+    /* Room booking choice card */
+    .room-choice-card { display: flex; align-items: center; border: 1.5px solid var(--border); border-radius: 12px; padding: 1rem; margin-bottom: .75rem; gap: 1rem; transition: var(--transition); cursor: pointer; }
+    .room-choice-card:hover { border-color: var(--primary); background: var(--border-light); }
+    .room-choice-card.selected { border-color: var(--primary); background: #E3F2FD; box-shadow: var(--shadow-sm); }
+    .room-choice-icon { font-size: 2.2rem; }
+    .room-choice-details { flex: 1; }
+    .room-choice-number { font-weight: 700; color: var(--text-primary); font-size: 1rem; }
+    .room-choice-type { font-size: .8rem; color: var(--text-secondary); }
+    .room-choice-price { font-weight: 800; color: var(--primary); font-size: 1.05rem; text-align: right; }
+    
+    .pay-btn-inline { background: var(--primary); color: #fff; border: none; padding: .35rem .85rem; border-radius: var(--radius-sm); font-size: .78rem; font-weight: 600; transition: var(--transition); }
+    .pay-btn-inline:hover { background: var(--primary-dark); transform: translateY(-1px); }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🏨</div>
+      <div class="sidebar-brand-text">Hotel Grand <span>Customer Portal</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Guest Area</div>
+        <a href="#" class="nav-item active" onclick="switchTab('overview', this)">
+          <span class="nav-icon">📊</span> Overview
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('book', this)">
+          <span class="nav-icon">🛏️</span> Book a Room
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('bookings', this)">
+          <span class="nav-icon">📋</span> My Bookings
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('bills', this)">
+          <span class="nav-icon">🧾</span> My Bills
+        </a>
+        <a href="#" class="nav-item" onclick="switchTab('support', this)">
+          <span class="nav-icon">✉️</span> Help & Support
+        </a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Links</div>
+        <a href="index.html" class="nav-item">
+          <span class="nav-icon">🌐</span> Hotel Home
+        </a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" data-user-initial>C</div>
+        <div>
+          <div class="user-name" id="user-display-name">Customer User</div>
+          <div class="user-role">Guest</div>
+        </div>
+        <button class="logout-btn" onclick="Auth.logout()" title="Logout">⬅️</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <div>
+        <div class="topbar-title" id="topbar-section-title">Overview</div>
+        <div class="breadcrumb">Customer Portal <span>›</span> <span id="breadcrumb-section">Overview</span></div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-date" id="topbar-date"></div>
+      <div class="topbar-avatar" data-user-initial>C</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="page-content">
+      
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="cust-tab-content active" style="padding:0;">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Hello, <span id="cust-welcome-name">Guest</span>! 👋</div>
+            <div class="page-subtitle">Welcome to your guest dashboard. You can manage your stay here.</div>
+          </div>
+          <button class="btn btn-primary" onclick="triggerBookingTab()">🛏️ Book Another Room</button>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr);">
+          <div class="stat-card blue">
+            <div class="stat-icon blue">📋</div>
+            <div class="stat-value" id="st-cust-bookings">0</div>
+            <div class="stat-label">Total Bookings</div>
+          </div>
+          <div class="stat-card green">
+            <div class="stat-icon green">🔑</div>
+            <div class="stat-value" id="st-cust-active-room">—</div>
+            <div class="stat-label">Your Active Room</div>
+          </div>
+          <div class="stat-card orange">
+            <div class="stat-icon orange">💰</div>
+            <div class="stat-value" id="st-cust-balance">₹0.00</div>
+            <div class="stat-label">Pending Balance</div>
+          </div>
+          <div class="stat-card purple">
+            <div class="stat-icon purple">✉️</div>
+            <div class="stat-value" id="st-cust-messages">0</div>
+            <div class="stat-label">Support Tickets</div>
+          </div>
+        </div>
+
+        <div class="content-grid thirds">
+          <div class="card">
+            <div class="card-header"><div class="card-title">📅 Current Stay Overview</div></div>
+            <div class="card-body" id="current-stay-card">
+              <!-- Loaded Dynamically -->
+              <div class="empty-state">
+                <div class="empty-icon">🛏️</div>
+                <h3>No active stay</h3>
+                <p>You don't have an active stay today. Book a room to check-in!</p>
+              </div>
+            </div>
+          </div>
+          
+          <div class="card">
+            <div class="card-header"><div class="card-title">🕐 Support Status</div></div>
+            <div class="card-body" id="support-status-summary">
+              <div class="empty-state">
+                <p>No active support queries.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BOOK ROOM -->
+      <section id="tab-book" class="cust-tab-content" style="padding:0;">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Book a Luxury Room 🛏️</div>
+            <div class="page-subtitle">Choose your dates and select from our available premium rooms.</div>
+          </div>
+        </div>
+
+        <div class="card" style="max-width:800px; margin:0 auto;">
+          <div class="card-body">
+            <form id="cust-booking-form" onsubmit="submitCustBooking(event)">
+              <div class="form-row">
+                <div class="form-group">
+                  <label class="form-label">Check-In Date *</label>
+                  <input type="date" id="cbkg-checkin" class="form-control" required onchange="onBookingInputsChange()"/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Check-Out Date *</label>
+                  <input type="date" id="cbkg-checkout" class="form-control" required onchange="onBookingInputsChange()"/>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label">Select Available Room *</label>
+                <div id="cbkg-rooms-list" style="max-height: 250px; overflow-y: auto; padding-right: 5px;">
+                  <!-- Dynamically populated room selection cards -->
+                  <div style="padding: 1.5rem; text-align: center; color: var(--text-secondary);">
+                    Enter dates to check room availability.
+                  </div>
+                </div>
+              </div>
+
+              <!-- Calculation Box -->
+              <div id="cbkg-calc-preview" class="hidden" style="background: linear-gradient(135deg,#E3F2FD,#BBDEFB); border-radius: var(--radius-md); padding: 1.25rem; margin-bottom: 1.5rem;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                  <div>
+                    <div style="font-size:.9rem; font-weight:700; color:var(--text-primary);">Estimated Pricing Details:</div>
+                    <div style="font-size:.8rem; color:var(--text-secondary);" id="cbkg-calc-breakdown">0 nights x ₹0.00</div>
+                  </div>
+                  <div style="font-size:1.3rem; font-weight:800; color:var(--primary);" id="cbkg-calc-total">Total: ₹0.00</div>
+                </div>
+              </div>
+
+              <div style="display:flex; justify-content: flex-end; gap: 1rem;">
+                <button type="button" class="btn btn-secondary" onclick="resetBookingTab()">Reset</button>
+                <button type="submit" class="btn btn-primary" id="cbkg-submit-btn" disabled>💾 Book Room Now</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: MY BOOKINGS -->
+      <section id="tab-bookings" class="cust-tab-content" style="padding:0;">
+        <div class="page-header">
+          <div>
+            <div class="page-title">My Booking Records 📋</div>
+            <div class="page-subtitle">Track your booking history, status, and invoices.</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-header">
+            <span class="table-title">📋 Bookings List</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Booking ID</th>
+                <th>Room No.</th>
+                <th>Room Type</th>
+                <th>Check-In</th>
+                <th>Check-Out</th>
+                <th>Nights</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cust-bookings-tbody">
+              <!-- Loaded Dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 4: MY BILLS -->
+      <section id="tab-bills" class="cust-tab-content" style="padding:0;">
+        <div class="page-header">
+          <div>
+            <div class="page-title">My Bills & Invoices 🧾</div>
+            <div class="page-subtitle">Review outstanding invoices and pay online securely.</div>
+          </div>
+        </div>
+
+        <div class="table-wrapper">
+          <div class="table-header">
+            <span class="table-title">🧾 Invoices</span>
+          </div>
+          <table>
+            <thead>
+              <tr>
+                <th>Bill ID</th>
+                <th>Booking ID</th>
+                <th>Base Amount</th>
+                <th>Service Tax (18%)</th>
+                <th>Extra Charges</th>
+                <th>Total Bill</th>
+                <th>Payment Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="cust-bills-tbody">
+              <!-- Loaded Dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 5: HELP & SUPPORT -->
+      <section id="tab-support" class="cust-tab-content" style="padding:0;">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Help & Customer Support ✉️</div>
+            <div class="page-subtitle">Submit complaints, requests, and inquiries. View admin replies.</div>
+          </div>
+        </div>
+
+        <div class="content-grid thirds">
+          <div class="card">
+            <div class="card-header"><div class="card-title">✉️ Submit Support Ticket</div></div>
+            <div class="card-body">
+              <form id="cust-support-form" onsubmit="submitCustSupport(event)">
+                <div class="form-group">
+                  <label class="form-label">Query Type *</label>
+                  <select id="cs-type" class="form-control" required>
+                    <option value="">Select category...</option>
+                    <option>Request</option>
+                    <option>Complaint</option>
+                    <option>Inquiry</option>
+                    <option>Feedback</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Subject *</label>
+                  <input type="text" id="cs-subject" class="form-control" placeholder="Brief subject" required/>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Detailed Message *</label>
+                  <textarea id="cs-message" class="form-control" rows="5" placeholder="Write description of your issue or request..." required></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;">📤 Submit Query</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div class="card-title">📋 Support Messages history</div></div>
+            <div class="card-body" id="cust-support-list" style="max-height: 480px; overflow-y: auto;">
+              <!-- Loaded Dynamically -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+</div>
+
+<!-- SIMULATED PAYMENT MODAL -->
+<div class="modal-overlay" id="pay-modal">
+  <div class="modal" style="max-width: 450px;">
+    <div class="modal-header">
+      <div class="modal-title">💳 Secure Bill Payment</div>
+      <button class="modal-close" onclick="Modal.close('pay-modal')">✕</button>
+    </div>
+    <div class="modal-body" style="padding:1.5rem;">
+      <input type="hidden" id="pay-bill-id"/>
+      <div style="text-align:center; margin-bottom: 1.5rem;">
+        <div style="font-size:2.5rem; margin-bottom:.5rem;">🛡️</div>
+        <h3 style="color:var(--text-primary);">Complete Checkout</h3>
+        <p style="font-size:.85rem; color:var(--text-secondary);">Billing ID: #<span id="pay-display-id">0</span></p>
+        <div style="font-size:1.8rem; font-weight:800; color:var(--primary); margin: .75rem 0;" id="pay-display-amount">₹0.00</div>
+      </div>
+      
+      <label class="form-label">Payment Method</label>
+      <div class="payment-methods" style="margin-bottom:1.5rem;">
+        <div class="payment-method selected" onclick="selectPayMethod('Card', this)">
+          <div class="pm-icon">💳</div>
+          <div class="pm-label">Card</div>
+        </div>
+        <div class="payment-method" onclick="selectPayMethod('UPI', this)">
+          <div class="pm-icon">📱</div>
+          <div class="pm-label">UPI</div>
+        </div>
+        <div class="payment-method" onclick="selectPayMethod('Cash', this)">
+          <div class="pm-icon">💵</div>
+          <div class="pm-label">Cash</div>
+        </div>
+      </div>
+      
+      <div id="card-fields">
+        <div class="form-group">
+          <label class="form-label">Card Number</label>
+          <input type="text" class="form-control" placeholder="xxxx-xxxx-xxxx-xxxx" value="4111-2222-3333-4444"/>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Expiry</label>
+            <input type="text" class="form-control" placeholder="MM/YY" value="12/29"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV</label>
+            <input type="password" class="form-control" placeholder="***" value="123"/>
+          </div>
+        </div>
+      </div>
+      
+      <div id="upi-fields" class="hidden">
+        <div class="form-group">
+          <label class="form-label">UPI ID</label>
+          <input type="text" class="form-control" placeholder="username@upi" value="guest@okaxis"/>
+        </div>
+      </div>
+
+      <div id="cash-fields" class="hidden">
+        <p style="font-size:.85rem; color:var(--text-secondary); text-align:center;">
+          Cash payment will be marked pending confirmation. Please hand over cash to the admin desk.
+        </p>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="Modal.close('pay-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="processSimulatedPayment()">🔒 Confirm Payment</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/customer_dashboard.js"></script>
+</body>
+</html>

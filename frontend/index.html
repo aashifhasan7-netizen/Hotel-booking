@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Hotel Grand — Premium Hotel Management System</title>
+  <meta name="description" content="Hotel Grand is a modern hotel management system for efficient room booking, customer management, and billing operations." />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      position: fixed;
+      top: var(--topbar-h);
+      left: 0; right: 0;
+      background: rgba(13,71,161,.98);
+      padding: 1rem;
+      gap: .25rem;
+      z-index: 999;
+      backdrop-filter: blur(10px);
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: rgba(255,255,255,.8);
+      padding: .75rem 1rem;
+      border-radius: var(--radius-sm);
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    .mobile-menu a:hover { background: rgba(255,255,255,.1); color: #fff; }
+    /* Features alt section */
+    .features-alt { background: var(--bg); }
+    /* About/Contact cards */
+    .info-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 1.5rem; }
+    .info-card { background: #fff; border-radius: var(--radius-md); padding: 2rem; border: 1px solid var(--border); text-align: center; box-shadow: var(--shadow-sm); }
+    .info-card .ic-icon { font-size: 2.5rem; margin-bottom: 1rem; }
+    .info-card h3 { font-size: 1rem; font-weight: 700; color: var(--text-primary); margin-bottom: .5rem; }
+    .info-card p { font-size: .85rem; color: var(--text-secondary); }
+    /* Tech stack */
+    .tech-grid { display: flex; flex-wrap: wrap; gap: .75rem; justify-content: center; }
+    .tech-badge { background: var(--border-light); color: var(--primary); padding: .5rem 1.25rem; border-radius: 50px; font-size: .85rem; font-weight: 600; border: 1px solid var(--border); }
+    /* CTA Section */
+    .cta-section {
+      background: linear-gradient(135deg, #0D47A1, #0288D1);
+      padding: 5rem 2rem;
+      text-align: center;
+      color: #fff;
+    }
+    .cta-section h2 { font-family: 'Poppins', sans-serif; font-size: 2rem; font-weight: 700; margin-bottom: .75rem; }
+    .cta-section p { font-size: 1rem; opacity: .8; margin-bottom: 2rem; max-width: 500px; margin-left: auto; margin-right: auto; }
+    /* Modules section */
+    .modules-bg { background: linear-gradient(180deg, #f0f4f8, #fff); }
+    .modules-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 1rem; }
+    .module-chip {
+      display: flex; align-items: center; gap: .75rem;
+      background: #fff; border: 1px solid var(--border);
+      border-radius: var(--radius-md); padding: 1rem 1.25rem;
+      transition: var(--transition); box-shadow: var(--shadow-sm);
+    }
+    .module-chip:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent-light); }
+    .mc-icon { font-size: 1.4rem; }
+    .mc-text { font-size: .875rem; font-weight: 600; color: var(--text-primary); }
+    .mc-sub { font-size: .75rem; color: var(--text-muted); }
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand">
+    <div class="brand-icon">🏨</div>
+    Hotel Grand
+  </a>
+  <div class="navbar-menu">
+    <a href="index.html" class="active">Home</a>
+    <a href="index.html#features">Features</a>
+    <a href="index.html#rooms">Rooms</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <div class="navbar-actions">
+    <a href="login.html" class="btn-login">🔐 Login</a>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Mobile Menu -->
+<div class="mobile-menu" id="mobile-menu">
+  <a href="index.html">Home</a>
+  <a href="index.html#features">Features</a>
+  <a href="index.html#rooms">Rooms</a>
+  <a href="about.html">About</a>
+  <a href="contact.html">Contact</a>
+  <a href="login.html">Login →</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-shapes">
+    <div class="shape shape-1"></div>
+    <div class="shape shape-2"></div>
+    <div class="shape shape-3"></div>
+  </div>
+  <div class="hero-content reveal">
+    <div class="hero-badge">🏆 College Final Year Project 2025–26</div>
+    <h1>Smart <span>Hotel Management</span> System</h1>
+    <p>A comprehensive solution to streamline hotel operations — from room bookings and customer management to automated billing and insightful reports.</p>
+    <div class="hero-buttons">
+      <a href="login.html" class="btn-hero-primary">🚀 Get Started</a>
+      <a href="dashboard.html" class="btn-hero-outline">📊 View Dashboard</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" data-count="50">0</div><div class="label">Rooms</div></div>
+      <div class="hero-stat"><div class="num" data-count="500">0</div><div class="label">Customers</div></div>
+      <div class="hero-stat"><div class="num" data-count="8">0</div><div class="label">Modules</div></div>
+      <div class="hero-stat"><div class="num" data-count="99">0</div><div class="label">Uptime %</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section id="features" class="features-alt">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="tag">✨ Features</span>
+      <h2>Everything You Need to Run a Hotel</h2>
+      <p>A complete suite of tools for hotel staff to manage operations efficiently.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card reveal">
+        <div class="feature-icon">🔐</div>
+        <h3>Secure Authentication</h3>
+        <p>Role-based access for Admin and Staff with session management and secure login.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📊</div>
+        <h3>Live Dashboard</h3>
+        <p>Real-time overview of rooms, bookings, revenue, and occupancy statistics.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🛏️</div>
+        <h3>Room Management</h3>
+        <p>Add, edit, and track all room types with status, pricing, and availability.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">👥</div>
+        <h3>Customer Records</h3>
+        <p>Maintain complete customer profiles with ID proof, contact info, and history.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📅</div>
+        <h3>Smart Booking</h3>
+        <p>Check availability, book rooms, manage check-in/check-out seamlessly.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">🧾</div>
+        <h3>Auto Billing</h3>
+        <p>Automatic bill calculation with tax, extras, and PDF download support.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">💳</div>
+        <h3>Payment Module</h3>
+        <p>Support for Cash, Card, and UPI payments with status tracking.</p>
+      </div>
+      <div class="feature-card reveal">
+        <div class="feature-icon">📈</div>
+        <h3>Reports & Analytics</h3>
+        <p>Daily, monthly, and custom reports to track revenue and occupancy trends.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MODULES -->
+<section class="modules-bg">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="tag">📦 Modules</span>
+      <h2>Complete System Modules</h2>
+      <p>8 integrated modules covering all hotel management workflows.</p>
+    </div>
+    <div class="modules-grid reveal">
+      <div class="module-chip"><span class="mc-icon">🔐</span><div><div class="mc-text">Authentication</div><div class="mc-sub">Login & Session</div></div></div>
+      <div class="module-chip"><span class="mc-icon">📊</span><div><div class="mc-text">Dashboard</div><div class="mc-sub">Live Stats</div></div></div>
+      <div class="module-chip"><span class="mc-icon">🛏️</span><div><div class="mc-text">Rooms</div><div class="mc-sub">CRUD + Status</div></div></div>
+      <div class="module-chip"><span class="mc-icon">👥</span><div><div class="mc-text">Customers</div><div class="mc-sub">Profile Mgmt</div></div></div>
+      <div class="module-chip"><span class="mc-icon">📅</span><div><div class="mc-text">Bookings</div><div class="mc-sub">Check-in/out</div></div></div>
+      <div class="module-chip"><span class="mc-icon">🧾</span><div><div class="mc-text">Billing</div><div class="mc-sub">Auto Calculate</div></div></div>
+      <div class="module-chip"><span class="mc-icon">💳</span><div><div class="mc-text">Payments</div><div class="mc-sub">Cash/Card/UPI</div></div></div>
+      <div class="module-chip"><span class="mc-icon">📈</span><div><div class="mc-text">Reports</div><div class="mc-sub">Analytics</div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="rooms">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="tag">🛏️ Room Types</span>
+      <h2>Choose the Perfect Room</h2>
+      <p>We offer a variety of room types to suit every need and budget.</p>
+    </div>
+    <div class="rooms-grid">
+      <div class="room-card reveal">
+        <div class="room-img" style="background:linear-gradient(135deg,#1565C0,#42A5F5)">
+          🛏️<div class="room-badge">Single</div>
+        </div>
+        <div class="room-body">
+          <h3>Single Room</h3>
+          <div class="room-price">₹1,200 <span>/ night</span></div>
+          <div class="room-features">
+            <span class="room-feature">📶 Free WiFi</span>
+            <span class="room-feature">❄️ AC</span>
+            <span class="room-feature">📺 TV</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card reveal">
+        <div class="room-img" style="background:linear-gradient(135deg,#0D47A1,#1976D2)">
+          🛏️🛏️<div class="room-badge">Double</div>
+        </div>
+        <div class="room-body">
+          <h3>Double Room</h3>
+          <div class="room-price">₹2,200 <span>/ night</span></div>
+          <div class="room-features">
+            <span class="room-feature">📶 Free WiFi</span>
+            <span class="room-feature">❄️ AC</span>
+            <span class="room-feature">🍳 Breakfast</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card reveal">
+        <div class="room-img" style="background:linear-gradient(135deg,#0277BD,#29B6F6)">
+          ✨<div class="room-badge">Deluxe</div>
+        </div>
+        <div class="room-body">
+          <h3>Deluxe Room</h3>
+          <div class="room-price">₹3,500 <span>/ night</span></div>
+          <div class="room-features">
+            <span class="room-feature">📶 Free WiFi</span>
+            <span class="room-feature">🍳 Breakfast</span>
+            <span class="room-feature">🛁 Bathtub</span>
+          </div>
+        </div>
+      </div>
+      <div class="room-card reveal">
+        <div class="room-img" style="background:linear-gradient(135deg,#7B1FA2,#1565C0)">
+          👑<div class="room-badge">Suite</div>
+        </div>
+        <div class="room-body">
+          <h3>Suite Room</h3>
+          <div class="room-price">₹6,000 <span>/ night</span></div>
+          <div class="room-features">
+            <span class="room-feature">📶 Free WiFi</span>
+            <span class="room-feature">🍳 All Meals</span>
+            <span class="room-feature">🏊 Pool Access</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TECH STACK -->
+<section style="background:var(--bg);padding:4rem 2rem;">
+  <div class="container">
+    <div class="section-title reveal">
+      <span class="tag">🛠️ Tech Stack</span>
+      <h2>Built With Modern Technologies</h2>
+    </div>
+    <div class="tech-grid reveal">
+      <span class="tech-badge">HTML5</span>
+      <span class="tech-badge">CSS3</span>
+      <span class="tech-badge">JavaScript ES6+</span>
+      <span class="tech-badge">Java 17</span>
+      <span class="tech-badge">Spring Boot 3.x</span>
+      <span class="tech-badge">Spring Security</span>
+      <span class="tech-badge">MySQL 8.0</span>
+      <span class="tech-badge">JPA / Hibernate</span>
+      <span class="tech-badge">REST API</span>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="reveal">
+    <h2>Ready to Manage Your Hotel Smarter?</h2>
+    <p>Login to access the full dashboard and all management features.</p>
+    <a href="login.html" class="btn-hero-primary" style="display:inline-flex;align-items:center;gap:.5rem;">🚀 Get Started Now</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="brand-name">🏨 Hotel Grand</div>
+      <p>A complete Hotel Management System for efficient operations. Built as a final-year college project using Java Spring Boot & MySQL.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="login.html">Login</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="about.html">About Us</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Modules</h4>
+      <ul>
+        <li><a href="rooms.html">Room Management</a></li>
+        <li><a href="customers.html">Customer Management</a></li>
+        <li><a href="booking.html">Booking System</a></li>
+        <li><a href="billing.html">Billing & Payments</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="#">📍 123 Hotel Lane, City</a></li>
+        <li><a href="#">📞 +91 98765 43210</a></li>
+        <li><a href="#">✉️ info@hotelgrand.com</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>© 2026 Hotel Grand Management System — College Final Year Project | Built with ❤️ using Java Spring Boot</p>
+  </div>
+</footer>
+
+<script>
+// Hamburger toggle
+document.getElementById('hamburger').addEventListener('click', () => {
+  document.getElementById('mobile-menu').classList.toggle('open');
+});
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.15 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+// Counter animation
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = +el.dataset.count;
+    let current = 0;
+    const step = target / 60;
+    const timer = setInterval(() => {
+      current = Math.min(current + step, target);
+      el.textContent = Math.floor(current) + (target === 99 ? '' : '+');
+      if (current >= target) clearInterval(timer);
+    }, 20);
+  });
+}
+setTimeout(animateCounters, 300);
+</script>
+</body>
+</html>

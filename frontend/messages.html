@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Messages Inbox — Hotel Grand</title>
+  <meta name="description" content="View and manage guest messages, complaints, and requests."/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+  <style>
+    .msg-badge { display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;background:#EF5350;color:#fff;border-radius:10px;font-size:.7rem;font-weight:700;padding:0 5px;margin-left:6px; }
+    .msg-type-pill { display:inline-block;padding:2px 10px;border-radius:20px;font-size:.72rem;font-weight:600; }
+    .msg-type-pill.Complaint  { background:#FFEBEE;color:#C62828; }
+    .msg-type-pill.Request    { background:#E3F2FD;color:#1565C0; }
+    .msg-type-pill.Inquiry    { background:#F3E5F5;color:#6A1B9A; }
+    .msg-type-pill.Feedback   { background:#E8F5E9;color:#2E7D32; }
+    .status-pill { display:inline-block;padding:2px 10px;border-radius:20px;font-size:.72rem;font-weight:600; }
+    .status-pill.Unread   { background:#FFF9C4;color:#F57F17; }
+    .status-pill.Read     { background:#E3F2FD;color:#1565C0; }
+    .status-pill.Resolved { background:#E8F5E9;color:#2E7D32; }
+    .msg-card { background:var(--surface);border-radius:14px;border:1.5px solid var(--border);padding:1.25rem 1.5rem;margin-bottom:1rem;transition:box-shadow .2s,border-color .2s;cursor:pointer;position:relative; }
+    .msg-card:hover { box-shadow:0 4px 20px rgba(0,0,0,.13);border-color:var(--primary); }
+    .msg-card.unread { border-left:4px solid #F57F17;background:linear-gradient(135deg,#FFFDE7 0%,var(--surface) 40%); }
+    .msg-card-header { display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem; }
+    .msg-guest-avatar { width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0; }
+    .msg-guest-name { font-weight:600;color:var(--text-primary);font-size:.95rem; }
+    .msg-guest-contact { font-size:.78rem;color:var(--text-secondary); }
+    .msg-subject { font-weight:600;color:var(--text-primary);margin-bottom:.3rem; }
+    .msg-body { color:var(--text-secondary);font-size:.88rem;line-height:1.5;white-space:pre-wrap; }
+    .msg-reply { background:linear-gradient(135deg,#E8F5E9,#F1F8E9);border-radius:8px;padding:.85rem 1rem;margin-top:.85rem;border-left:3px solid #43A047; }
+    .msg-reply-label { font-size:.72rem;font-weight:700;color:#2E7D32;text-transform:uppercase;letter-spacing:.5px;margin-bottom:.3rem; }
+    .msg-time { font-size:.75rem;color:var(--text-secondary);margin-left:auto; }
+    .msg-actions { display:flex;gap:.5rem;margin-top:.85rem;flex-wrap:wrap; }
+    .filter-tabs { display:flex;gap:.5rem;margin-bottom:1.25rem;flex-wrap:wrap; }
+    .filter-tab { padding:.4rem 1rem;border-radius:20px;border:1.5px solid var(--border);background:var(--surface);color:var(--text-secondary);font-size:.82rem;font-weight:500;cursor:pointer;transition:all .2s; }
+    .filter-tab.active { background:var(--primary);color:#fff;border-color:var(--primary); }
+    .reply-box { width:100%;min-height:80px;border:1.5px solid var(--border);border-radius:10px;padding:.75rem 1rem;font-family:inherit;font-size:.88rem;color:var(--text-primary);background:var(--bg-primary);resize:vertical;margin-top:.75rem;transition:border-color .2s; }
+    .reply-box:focus { outline:none;border-color:var(--primary); }
+    .empty-inbox { text-align:center;padding:4rem 2rem;color:var(--text-secondary); }
+    .empty-inbox .empty-icon { font-size:4rem;margin-bottom:1rem; }
+  </style>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🏨</div>
+      <div class="sidebar-brand-text">Hotel Grand <span>Management System</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Operations</div>
+        <a href="rooms.html" class="nav-item"><span class="nav-icon">🛏️</span> Rooms</a>
+        <a href="customers.html" class="nav-item"><span class="nav-icon">👥</span> Customers</a>
+        <a href="booking.html" class="nav-item"><span class="nav-icon">📅</span> Bookings</a>
+        <a href="billing.html" class="nav-item"><span class="nav-icon">🧾</span> Billing</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Communication</div>
+        <a href="messages.html" class="nav-item active"><span class="nav-icon">✉️</span> Messages <span class="msg-badge" id="nav-unread-badge" style="display:none">0</span></a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Analytics</div>
+        <a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Reports</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Info</div>
+        <a href="about.html" class="nav-item"><span class="nav-icon">ℹ️</span> About</a>
+        <a href="contact.html" class="nav-item"><span class="nav-icon">📞</span> Contact</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" data-user-initial>A</div>
+        <div>
+          <div class="user-name" data-user-name>Admin</div>
+          <div class="user-role" data-user-role>Admin</div>
+        </div>
+        <button class="logout-btn" onclick="Auth.logout()" title="Logout">⬅️</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <div>
+        <div class="topbar-title">Messages Inbox</div>
+        <div class="breadcrumb">Dashboard <span>›</span> Messages</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-date" id="topbar-date"></div>
+      <div class="topbar-avatar" data-user-initial>A</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Guest Messages ✉️</div>
+          <div class="page-subtitle">Read and respond to messages submitted by hotel guests.</div>
+        </div>
+        <div style="display:flex;gap:.6rem;">
+          <button class="btn btn-secondary" onclick="refreshMessages()">🔄 Refresh</button>
+          <button class="btn btn-danger" onclick="deleteAllResolved()">🗑️ Clear Resolved</button>
+        </div>
+      </div>
+
+      <!-- Stats Row -->
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:1.5rem;">
+        <div class="stat-card orange"><div class="stat-icon orange">📬</div><div class="stat-value" id="st-unread">—</div><div class="stat-label">Unread</div></div>
+        <div class="stat-card blue"><div class="stat-icon blue">👁️</div><div class="stat-value" id="st-read">—</div><div class="stat-label">Read</div></div>
+        <div class="stat-card green"><div class="stat-icon green">✅</div><div class="stat-value" id="st-resolved">—</div><div class="stat-label">Resolved</div></div>
+        <div class="stat-card purple" style="--card-accent:#7B1FA2;"><div class="stat-icon" style="background:linear-gradient(135deg,#7B1FA2,#AB47BC);border-radius:12px;width:46px;height:46px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;">📊</div><div class="stat-value" id="st-total">—</div><div class="stat-label">Total</div></div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="setFilter('all', this)">All</button>
+        <button class="filter-tab" onclick="setFilter('Unread', this)">📬 Unread</button>
+        <button class="filter-tab" onclick="setFilter('Read', this)">👁️ Read</button>
+        <button class="filter-tab" onclick="setFilter('Resolved', this)">✅ Resolved</button>
+        <button class="filter-tab" onclick="setFilter('type:Complaint', this)">⚠️ Complaints</button>
+        <button class="filter-tab" onclick="setFilter('type:Request', this)">📋 Requests</button>
+        <button class="filter-tab" onclick="setFilter('type:Inquiry', this)">❓ Inquiries</button>
+        <button class="filter-tab" onclick="setFilter('type:Feedback', this)">💬 Feedback</button>
+      </div>
+
+      <!-- Messages List -->
+      <div id="messages-container">
+        <div class="empty-inbox">
+          <div class="empty-icon">📭</div>
+          <h3>Loading messages...</h3>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- REPLY MODAL -->
+<div class="modal-overlay" id="reply-modal">
+  <div class="modal" style="max-width:600px;">
+    <div class="modal-header">
+      <div class="modal-title">💬 Reply to Guest</div>
+      <button class="modal-close" onclick="Modal.close('reply-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="reply-msg-id"/>
+      <div id="reply-guest-info" style="margin-bottom:1rem;padding:.85rem 1rem;background:var(--bg-secondary);border-radius:10px;"></div>
+      <label class="form-label">Your Reply *</label>
+      <textarea id="reply-text" class="reply-box" placeholder="Type your reply to the guest here..."></textarea>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="Modal.close('reply-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="sendReply()">📨 Send Reply</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/messages.js"></script>
+</body>
+</html>

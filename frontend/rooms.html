@@ -1,0 +1,230 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Room Management — Hotel Grand</title>
+  <meta name="description" content="Manage all hotel rooms — add, edit, delete, and track availability."/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🏨</div>
+      <div class="sidebar-brand-text">Hotel Grand <span>Management System</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Operations</div>
+        <a href="rooms.html" class="nav-item active"><span class="nav-icon">🛏️</span> Rooms</a>
+        <a href="customers.html" class="nav-item"><span class="nav-icon">👥</span> Customers</a>
+        <a href="booking.html" class="nav-item"><span class="nav-icon">📅</span> Bookings</a>
+        <a href="billing.html" class="nav-item"><span class="nav-icon">🧾</span> Billing</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Communication</div>
+        <a href="messages.html" class="nav-item"><span class="nav-icon">✉️</span> Messages</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Analytics</div>
+        <a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Reports</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Info</div>
+        <a href="about.html" class="nav-item"><span class="nav-icon">ℹ️</span> About</a>
+        <a href="contact.html" class="nav-item"><span class="nav-icon">📞</span> Contact</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" data-user-initial>A</div>
+        <div>
+          <div class="user-name" data-user-name>Admin User</div>
+          <div class="user-role" data-user-role>Admin</div>
+        </div>
+        <button class="logout-btn" onclick="Auth.logout()" title="Logout">⬅️</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <div>
+        <div class="topbar-title">Room Management</div>
+        <div class="breadcrumb">Dashboard <span>›</span> Rooms</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-date" id="topbar-date"></div>
+      <div class="topbar-avatar" data-user-initial>A</div>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Room Management 🛏️</div>
+          <div class="page-subtitle">Add, update, and manage all hotel rooms.</div>
+        </div>
+        <button class="btn btn-primary" onclick="openAddModal()">➕ Add Room</button>
+      </div>
+
+      <!-- Room Stats Row -->
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:1.5rem;">
+        <div class="stat-card blue"><div class="stat-icon blue">🏨</div><div class="stat-value" id="r-total">—</div><div class="stat-label">Total Rooms</div></div>
+        <div class="stat-card green"><div class="stat-icon green">✅</div><div class="stat-value" id="r-available">—</div><div class="stat-label">Available</div></div>
+        <div class="stat-card red"><div class="stat-icon red">🔴</div><div class="stat-value" id="r-occupied">—</div><div class="stat-label">Occupied</div></div>
+        <div class="stat-card orange"><div class="stat-icon orange">💰</div><div class="stat-value" id="r-avg-price">—</div><div class="stat-label">Avg. Price/Night</div></div>
+      </div>
+
+      <!-- Filter Row -->
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div class="card-body" style="padding:.85rem 1.25rem;">
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;">
+            <div class="search-box" style="flex:1;min-width:200px;">
+              <span class="search-icon">🔍</span>
+              <input type="text" id="room-search" placeholder="Search rooms..." oninput="filterRooms()" style="width:100%;"/>
+            </div>
+            <select id="filter-type" class="form-control" style="width:auto;" onchange="filterRooms()">
+              <option value="">All Types</option>
+              <option>Single Room</option>
+              <option>Double Room</option>
+              <option>Deluxe Room</option>
+              <option>Suite Room</option>
+            </select>
+            <select id="filter-status" class="form-control" style="width:auto;" onchange="filterRooms()">
+              <option value="">All Status</option>
+              <option>Available</option>
+              <option>Occupied</option>
+            </select>
+            <button class="btn btn-secondary" onclick="clearFilters()">✖ Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Table -->
+      <div class="table-wrapper">
+        <div class="table-header">
+          <span class="table-title">🛏️ Rooms List (<span id="room-count">0</span>)</span>
+          <div class="table-actions">
+            <button class="btn btn-sm btn-secondary" onclick="exportRooms()">📤 Export</button>
+          </div>
+        </div>
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Room No.</th>
+              <th>Type</th>
+              <th>Floor</th>
+              <th>Price/Night</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="rooms-table-body">
+            <tr><td colspan="8" class="text-center" style="padding:2rem;">Loading...</td></tr>
+          </tbody>
+        </table>
+        <div class="table-pagination">
+          <span id="room-pagination-info">Showing all rooms</span>
+          <div class="pagination-btns" id="room-pagination-btns"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-overlay" id="room-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="room-modal-title">🛏️ Add New Room</div>
+      <button class="modal-close" onclick="Modal.close('room-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="room-form" onsubmit="saveRoom(event)">
+        <input type="hidden" id="room-id"/>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Room Number *</label>
+            <input type="text" id="room-number" class="form-control" placeholder="e.g. 101" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Floor</label>
+            <input type="number" id="room-floor" class="form-control" placeholder="1" min="1" max="20"/>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">Room Type *</label>
+            <select id="room-type" class="form-control" required>
+              <option value="">Select type...</option>
+              <option>Single Room</option>
+              <option>Double Room</option>
+              <option>Deluxe Room</option>
+              <option>Suite Room</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Price Per Night (₹) *</label>
+            <input type="number" id="room-price" class="form-control" placeholder="e.g. 2500" min="0" required/>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status</label>
+          <select id="room-status" class="form-control">
+            <option>Available</option>
+            <option>Occupied</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="room-description" class="form-control" rows="2" placeholder="Brief description of the room..."></textarea>
+        </div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="Modal.close('room-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('room-form').requestSubmit()">💾 Save Room</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div class="modal-overlay" id="delete-modal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-header" style="background:linear-gradient(135deg,#C62828,#EF5350);">
+      <div class="modal-title">⚠️ Confirm Delete</div>
+      <button class="modal-close" onclick="Modal.close('delete-modal')">✕</button>
+    </div>
+    <div class="modal-body" style="text-align:center;padding:2rem;">
+      <div style="font-size:3rem;margin-bottom:1rem;">🗑️</div>
+      <h3 style="color:var(--text-primary);margin-bottom:.5rem;">Delete Room?</h3>
+      <p style="color:var(--text-secondary);font-size:.9rem;">This action cannot be undone. Room <strong id="delete-room-num"></strong> will be permanently removed.</p>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="Modal.close('delete-modal')">Cancel</button>
+      <button class="btn btn-danger" id="confirm-delete-btn">🗑️ Delete Room</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/rooms.js"></script>
+</body>
+</html>

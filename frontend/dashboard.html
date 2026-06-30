@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Dashboard — Hotel Grand Management System</title>
+  <meta name="description" content="Hotel Grand dashboard showing room stats, bookings, revenue, and occupancy overview."/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="sidebar-logo">🏨</div>
+      <div class="sidebar-brand-text">Hotel Grand <span>Management System</span></div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="nav-section">
+        <div class="nav-section-label">Main</div>
+        <a href="dashboard.html" class="nav-item active">
+          <span class="nav-icon">📊</span> Dashboard
+        </a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Operations</div>
+        <a href="rooms.html" class="nav-item"><span class="nav-icon">🛏️</span> Rooms</a>
+        <a href="customers.html" class="nav-item"><span class="nav-icon">👥</span> Customers</a>
+        <a href="booking.html" class="nav-item"><span class="nav-icon">📅</span> Bookings <span class="nav-badge">3</span></a>
+        <a href="billing.html" class="nav-item"><span class="nav-icon">🧾</span> Billing</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Communication</div>
+        <a href="messages.html" class="nav-item"><span class="nav-icon">✉️</span> Messages</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Analytics</div>
+        <a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Reports</a>
+      </div>
+      <div class="nav-section">
+        <div class="nav-section-label">Info</div>
+        <a href="about.html" class="nav-item"><span class="nav-icon">ℹ️</span> About</a>
+        <a href="contact.html" class="nav-item"><span class="nav-icon">📞</span> Contact</a>
+      </div>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-info">
+        <div class="user-avatar" data-user-initial>A</div>
+        <div>
+          <div class="user-name" data-user-name>Admin User</div>
+          <div class="user-role" data-user-role>Admin</div>
+        </div>
+        <button class="logout-btn" onclick="Auth.logout()" title="Logout">⬅️</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button class="sidebar-toggle" id="sidebar-toggle">☰</button>
+      <div>
+        <div class="topbar-title">Dashboard</div>
+        <div class="breadcrumb">Home <span>›</span> Dashboard</div>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <div class="topbar-date" id="topbar-date"></div>
+      <button class="notif-btn" title="Notifications" onclick="Toast.info('3 new bookings today!')">
+        🔔 <span class="notif-dot"></span>
+      </button>
+      <div class="topbar-avatar" data-user-initial>A</div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+    <div class="page-content">
+      <div class="page-header">
+        <div>
+          <div class="page-title">Welcome back, <span id="welcome-name">Admin</span>! 👋</div>
+          <div class="page-subtitle">Here's what's happening at your hotel today.</div>
+        </div>
+        <div style="display:flex;gap:.75rem;">
+          <a href="booking.html" class="btn btn-primary">➕ New Booking</a>
+          <a href="reports.html" class="btn btn-secondary">📊 Reports</a>
+        </div>
+      </div>
+
+      <!-- STATS CARDS -->
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card blue">
+          <div class="stat-icon blue">🛏️</div>
+          <div class="stat-value" id="stat-total-rooms">—</div>
+          <div class="stat-label">Total Rooms</div>
+          <div class="stat-change up">↑ All configured</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-icon green">✅</div>
+          <div class="stat-value" id="stat-available">—</div>
+          <div class="stat-label">Available Rooms</div>
+          <div class="stat-change up" id="stat-avail-pct">—</div>
+        </div>
+        <div class="stat-card red">
+          <div class="stat-icon red">🔴</div>
+          <div class="stat-value" id="stat-occupied">—</div>
+          <div class="stat-label">Occupied Rooms</div>
+          <div class="stat-change down" id="stat-occ-pct">—</div>
+        </div>
+        <div class="stat-card teal">
+          <div class="stat-icon teal">👥</div>
+          <div class="stat-value" id="stat-customers">—</div>
+          <div class="stat-label">Total Customers</div>
+          <div class="stat-change up">↑ Registered</div>
+        </div>
+        <div class="stat-card orange">
+          <div class="stat-icon orange">📅</div>
+          <div class="stat-value" id="stat-today-bookings">—</div>
+          <div class="stat-label">Today's Bookings</div>
+          <div class="stat-change up">↑ Active</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-icon purple">💰</div>
+          <div class="stat-value" id="stat-revenue">—</div>
+          <div class="stat-label">Total Revenue</div>
+          <div class="stat-change up">↑ Paid bills</div>
+        </div>
+        <div class="stat-card orange" onclick="window.location.href='messages.html'" style="cursor:pointer;">
+          <div class="stat-icon orange">✉️</div>
+          <div class="stat-value" id="stat-unread-messages">0</div>
+          <div class="stat-label">Unread Messages</div>
+          <div class="stat-change down" id="stat-unread-desc">↓ Guest tickets</div>
+        </div>
+      </div>
+
+      <!-- ROW 2: Chart + Donut + Quick Actions -->
+      <div class="content-grid thirds">
+        <!-- Revenue Chart -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-icon">📈</span> Monthly Bookings Overview</div>
+            <select id="chart-year" class="form-control" style="width:auto;padding:.3rem .7rem;font-size:.8rem;">
+              <option>2026</option><option>2025</option>
+            </select>
+          </div>
+          <div class="card-body">
+            <div class="chart-container" id="chart-bars"></div>
+          </div>
+        </div>
+
+        <!-- Donut + Quick Actions -->
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          <!-- Occupancy Donut -->
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title"><span class="card-icon">🏨</span> Room Occupancy</div>
+            </div>
+            <div class="card-body">
+              <div class="donut-wrap">
+                <div class="donut">
+                  <svg width="140" height="140" viewBox="0 0 140 140">
+                    <circle cx="70" cy="70" r="55" fill="none" stroke="#E3F2FD" stroke-width="18"/>
+                    <circle id="donut-occupied-arc" cx="70" cy="70" r="55" fill="none" stroke="#1565C0" stroke-width="18" stroke-dasharray="0 346" stroke-linecap="round" style="transition:stroke-dasharray 1s ease"/>
+                    <circle id="donut-available-arc" cx="70" cy="70" r="55" fill="none" stroke="#4CAF50" stroke-width="18" stroke-dasharray="0 346" stroke-linecap="round" style="transition:stroke-dasharray 1s ease"/>
+                  </svg>
+                  <div class="donut-center">
+                    <div class="donut-num" id="donut-pct">—</div>
+                    <div class="donut-sub">Occupancy</div>
+                  </div>
+                </div>
+                <div class="donut-legend">
+                  <div class="legend-item"><span class="legend-dot" style="background:#1565C0"></span><span class="legend-label">Occupied</span><span class="legend-val" id="legend-occ">—</span></div>
+                  <div class="legend-item"><span class="legend-dot" style="background:#4CAF50"></span><span class="legend-label">Available</span><span class="legend-val" id="legend-avail">—</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- Quick Actions -->
+          <div class="card">
+            <div class="card-header"><div class="card-title"><span class="card-icon">⚡</span> Quick Actions</div></div>
+            <div class="card-body">
+              <div class="quick-actions">
+                <a href="booking.html" class="quick-action-btn"><div class="qa-icon" style="background:#E3F2FD;color:#1565C0">📅</div><div><div class="qa-label">Book Room</div><div class="qa-sub">New booking</div></div></a>
+                <a href="customers.html" class="quick-action-btn"><div class="qa-icon" style="background:#E8F5E9;color:#2E7D32">👤</div><div><div class="qa-label">Add Customer</div><div class="qa-sub">Register new</div></div></a>
+                <a href="billing.html" class="quick-action-btn"><div class="qa-icon" style="background:#FFF8E1;color:#F57F17">🧾</div><div><div class="qa-label">Generate Bill</div><div class="qa-sub">Create invoice</div></div></a>
+                <a href="reports.html" class="quick-action-btn"><div class="qa-icon" style="background:#F3E5F5;color:#7B1FA2">📊</div><div><div class="qa-label">View Report</div><div class="qa-sub">Analytics</div></div></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ROW 3: Recent Bookings + Activity -->
+      <div class="content-grid thirds">
+        <!-- Recent Bookings -->
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title"><span class="card-icon">📅</span> Recent Bookings</div>
+            <a href="booking.html" class="btn btn-sm btn-secondary">View All →</a>
+          </div>
+          <div class="card-body no-pad">
+            <table id="recent-bookings-table">
+              <thead>
+                <tr>
+                  <th>Booking ID</th>
+                  <th>Customer</th>
+                  <th>Room</th>
+                  <th>Check-In</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="recent-bookings-body">
+                <tr><td colspan="5" class="text-center" style="padding:2rem;">Loading...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Activity + Room Types -->
+        <div style="display:flex;flex-direction:column;gap:1.25rem;">
+          <!-- Room Type Distribution -->
+          <div class="card">
+            <div class="card-header"><div class="card-title"><span class="card-icon">🛏️</span> Room Types</div></div>
+            <div class="card-body">
+              <div id="room-types-list"></div>
+            </div>
+          </div>
+          <!-- Recent Activity -->
+          <div class="card">
+            <div class="card-header"><div class="card-title"><span class="card-icon">🕐</span> Recent Activity</div></div>
+            <div class="card-body no-pad">
+              <div class="activity-list" style="padding:0 1rem;" id="activity-list"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-content -->
+  </main>
+</div><!-- /app-shell -->
+
+<script src="js/app.js"></script>
+<script src="js/dashboard.js"></script>
+</body>
+</html>

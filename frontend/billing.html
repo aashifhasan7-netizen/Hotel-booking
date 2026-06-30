@@ -1,0 +1,140 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Billing & Payments — Hotel Grand</title>
+  <meta name="description" content="Generate and manage bills, process payments, and download invoices."/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">🏨</div><div class="sidebar-brand-text">Hotel Grand <span>Management System</span></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section"><div class="nav-section-label">Main</div><a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a></div>
+      <div class="nav-section"><div class="nav-section-label">Operations</div>
+        <a href="rooms.html" class="nav-item"><span class="nav-icon">🛏️</span> Rooms</a>
+        <a href="customers.html" class="nav-item"><span class="nav-icon">👥</span> Customers</a>
+        <a href="booking.html" class="nav-item"><span class="nav-icon">📅</span> Bookings</a>
+        <a href="billing.html" class="nav-item active"><span class="nav-icon">🧾</span> Billing</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Analytics</div><a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Reports</a></div>
+      <div class="nav-section"><div class="nav-section-label">Info</div><a href="about.html" class="nav-item"><span class="nav-icon">ℹ️</span> About</a><a href="contact.html" class="nav-item"><span class="nav-icon">📞</span> Contact</a></div>
+    </nav>
+    <div class="sidebar-footer"><div class="user-info"><div class="user-avatar" data-user-initial>A</div><div><div class="user-name" data-user-name>Admin</div><div class="user-role" data-user-role>Admin</div></div><button class="logout-btn" onclick="Auth.logout()">⬅️</button></div></div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle">☰</button><div><div class="topbar-title">Billing & Payments</div><div class="breadcrumb">Dashboard <span>›</span> Billing</div></div></div>
+    <div class="topbar-right"><div class="topbar-date" id="topbar-date"></div><div class="topbar-avatar" data-user-initial>A</div></div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-content">
+      <div class="page-header">
+        <div><div class="page-title">Billing & Payments 🧾</div><div class="page-subtitle">View bills, process payments, download invoices.</div></div>
+      </div>
+
+      <!-- Billing Stats -->
+      <div class="stats-grid" style="grid-template-columns:repeat(4,1fr);margin-bottom:1.5rem;">
+        <div class="stat-card purple"><div class="stat-icon purple">🧾</div><div class="stat-value" id="bill-total">—</div><div class="stat-label">Total Bills</div></div>
+        <div class="stat-card green"><div class="stat-icon green">✅</div><div class="stat-value" id="bill-paid">—</div><div class="stat-label">Paid</div></div>
+        <div class="stat-card orange"><div class="stat-icon orange">⏳</div><div class="stat-value" id="bill-pending">—</div><div class="stat-label">Pending</div></div>
+        <div class="stat-card blue"><div class="stat-icon blue">💰</div><div class="stat-value" id="bill-revenue">—</div><div class="stat-label">Total Revenue</div></div>
+      </div>
+
+      <!-- Layout: Bill List + Bill View -->
+      <div class="content-grid thirds" style="align-items:start;">
+        <!-- Bill List -->
+        <div class="table-wrapper">
+          <div class="table-header">
+            <span class="table-title">🧾 Bills (<span id="bill-count">0</span>)</span>
+            <div class="table-actions">
+              <select id="bill-filter" class="form-control" style="font-size:.8rem;padding:.3rem .65rem;width:auto;" onchange="filterBills()">
+                <option value="">All</option>
+                <option>Paid</option>
+                <option>Pending</option>
+                <option>Partial</option>
+              </select>
+            </div>
+          </div>
+          <table>
+            <thead><tr><th>Bill #</th><th>Booking</th><th>Customer</th><th>Total</th><th>Status</th><th>Action</th></tr></thead>
+            <tbody id="bill-list-body"><tr><td colspan="6" class="text-center" style="padding:2rem;">Loading...</td></tr></tbody>
+          </table>
+        </div>
+
+        <!-- Bill View Panel -->
+        <div id="bill-view-panel">
+          <div style="text-align:center;padding:4rem 2rem;color:var(--text-muted);">
+            <div style="font-size:3rem;margin-bottom:1rem;">🧾</div>
+            <h3 style="font-size:1rem;color:var(--text-secondary);">Select a bill to view details</h3>
+            <p style="font-size:.85rem;">Click on any bill from the list to view the invoice.</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="modal-overlay" id="payment-modal">
+  <div class="modal" style="max-width:500px;">
+    <div class="modal-header">
+      <div class="modal-title">💳 Process Payment</div>
+      <button class="modal-close" onclick="Modal.close('payment-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <input type="hidden" id="pay-bill-id"/>
+      <div style="background:var(--border-light);border-radius:var(--radius-sm);padding:1rem;margin-bottom:1.25rem;display:flex;justify-content:space-between;align-items:center;">
+        <div><div style="font-size:.8rem;color:var(--text-muted);">Amount Due</div><div style="font-size:1.3rem;font-weight:800;color:var(--primary);" id="pay-amount">—</div></div>
+        <div style="font-size:2rem;">💰</div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Payment Method *</label>
+        <div class="payment-methods">
+          <div class="payment-method selected" id="pm-cash" onclick="selectPayMethod('Cash')">
+            <div class="pm-icon">💵</div><div class="pm-label">Cash</div>
+          </div>
+          <div class="payment-method" id="pm-card" onclick="selectPayMethod('Card')">
+            <div class="pm-icon">💳</div><div class="pm-label">Card</div>
+          </div>
+          <div class="payment-method" id="pm-upi" onclick="selectPayMethod('UPI')">
+            <div class="pm-icon">📱</div><div class="pm-label">UPI</div>
+          </div>
+        </div>
+      </div>
+      <div id="card-fields" class="hidden">
+        <div class="form-group"><label class="form-label">Card Number (Demo)</label><input type="text" class="form-control" placeholder="1234 5678 9012 3456" maxlength="19" oninput="formatCard(this)"/></div>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Expiry</label><input type="text" class="form-control" placeholder="MM/YY"/></div>
+          <div class="form-group"><label class="form-label">CVV</label><input type="text" class="form-control" placeholder="123" maxlength="3"/></div>
+        </div>
+      </div>
+      <div id="upi-fields" class="hidden">
+        <div class="form-group"><label class="form-label">UPI ID (Demo)</label><input type="text" class="form-control" placeholder="example@upi"/></div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Payment Status</label>
+        <select id="pay-status" class="form-control">
+          <option value="Paid">Paid (Full)</option>
+          <option value="Partial">Partial Payment</option>
+        </select>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="Modal.close('payment-modal')">Cancel</button>
+      <button class="btn btn-success" onclick="processPayment()">✅ Process Payment</button>
+    </div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/billing.js"></script>
+</body>
+</html>

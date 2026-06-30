@@ -1,0 +1,120 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Customer Management — Hotel Grand</title>
+  <meta name="description" content="Manage hotel customers — add, update, delete, and view customer records."/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <link rel="stylesheet" href="css/dashboard.css"/>
+</head>
+<body>
+<div class="app-shell">
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header"><div class="sidebar-logo">🏨</div><div class="sidebar-brand-text">Hotel Grand <span>Management System</span></div></div>
+    <nav class="sidebar-nav">
+      <div class="nav-section"><div class="nav-section-label">Main</div><a href="dashboard.html" class="nav-item"><span class="nav-icon">📊</span> Dashboard</a></div>
+      <div class="nav-section"><div class="nav-section-label">Operations</div>
+        <a href="rooms.html" class="nav-item"><span class="nav-icon">🛏️</span> Rooms</a>
+        <a href="customers.html" class="nav-item active"><span class="nav-icon">👥</span> Customers</a>
+        <a href="booking.html" class="nav-item"><span class="nav-icon">📅</span> Bookings</a>
+        <a href="billing.html" class="nav-item"><span class="nav-icon">🧾</span> Billing</a>
+      </div>
+      <div class="nav-section"><div class="nav-section-label">Analytics</div><a href="reports.html" class="nav-item"><span class="nav-icon">📈</span> Reports</a></div>
+      <div class="nav-section"><div class="nav-section-label">Info</div><a href="about.html" class="nav-item"><span class="nav-icon">ℹ️</span> About</a><a href="contact.html" class="nav-item"><span class="nav-icon">📞</span> Contact</a></div>
+    </nav>
+    <div class="sidebar-footer"><div class="user-info"><div class="user-avatar" data-user-initial>A</div><div><div class="user-name" data-user-name>Admin</div><div class="user-role" data-user-role>Admin</div></div><button class="logout-btn" onclick="Auth.logout()">⬅️</button></div></div>
+  </aside>
+
+  <header class="topbar">
+    <div class="topbar-left"><button class="sidebar-toggle" id="sidebar-toggle">☰</button><div><div class="topbar-title">Customer Management</div><div class="breadcrumb">Dashboard <span>›</span> Customers</div></div></div>
+    <div class="topbar-right"><div class="topbar-date" id="topbar-date"></div><div class="topbar-avatar" data-user-initial>A</div></div>
+  </header>
+
+  <main class="main-content">
+    <div class="page-content">
+      <div class="page-header">
+        <div><div class="page-title">Customer Management 👥</div><div class="page-subtitle">Manage customer records and information.</div></div>
+        <button class="btn btn-primary" onclick="openAddCustomer()">➕ Add Customer</button>
+      </div>
+
+      <div class="stats-grid" style="grid-template-columns:repeat(3,1fr);margin-bottom:1.5rem;">
+        <div class="stat-card blue"><div class="stat-icon blue">👥</div><div class="stat-value" id="c-total">—</div><div class="stat-label">Total Customers</div></div>
+        <div class="stat-card green"><div class="stat-icon green">🟢</div><div class="stat-value" id="c-active">—</div><div class="stat-label">Active (Checked-In)</div></div>
+        <div class="stat-card orange"><div class="stat-icon orange">📋</div><div class="stat-value" id="c-bookings">—</div><div class="stat-label">Total Bookings</div></div>
+      </div>
+
+      <!-- Search/Filter -->
+      <div class="card" style="margin-bottom:1.25rem;">
+        <div class="card-body" style="padding:.85rem 1.25rem;">
+          <div style="display:flex;gap:.75rem;flex-wrap:wrap;align-items:center;">
+            <div class="search-box" style="flex:1;min-width:200px;"><span class="search-icon">🔍</span><input type="text" id="cust-search" placeholder="Search by name, phone, email..." oninput="filterCustomers()" style="width:100%;"/></div>
+            <button class="btn btn-secondary" onclick="document.getElementById('cust-search').value='';filterCustomers()">✖ Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="table-wrapper">
+        <div class="table-header"><span class="table-title">👥 Customers (<span id="cust-count">0</span>)</span><div class="table-actions"><button class="btn btn-sm btn-secondary" onclick="exportCustomers()">📤 Export</button></div></div>
+        <table>
+          <thead><tr><th>#</th><th>Customer ID</th><th>Name</th><th>Phone</th><th>Email</th><th>Address</th><th>ID Proof</th><th>Actions</th></tr></thead>
+          <tbody id="cust-table-body"><tr><td colspan="8" class="text-center" style="padding:2rem;">Loading...</td></tr></tbody>
+        </table>
+        <div class="table-pagination"><span id="cust-info">Showing all customers</span></div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- ADD/EDIT MODAL -->
+<div class="modal-overlay" id="cust-modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title" id="cust-modal-title">👤 Add New Customer</div>
+      <button class="modal-close" onclick="Modal.close('cust-modal')">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="cust-form" onsubmit="saveCustomer(event)">
+        <input type="hidden" id="cust-id"/>
+        <div class="form-row">
+          <div class="form-group"><label class="form-label">Full Name *</label><input type="text" id="cust-name" class="form-control" placeholder="Full name" required/></div>
+          <div class="form-group"><label class="form-label">Phone Number *</label><input type="tel" id="cust-phone" class="form-control" placeholder="10-digit number" required pattern="[0-9]{10}"/></div>
+        </div>
+        <div class="form-group"><label class="form-label">Email Address</label><input type="email" id="cust-email" class="form-control" placeholder="email@example.com"/></div>
+        <div class="form-group"><label class="form-label">Address</label><textarea id="cust-address" class="form-control" rows="2" placeholder="Full address..."></textarea></div>
+        <div class="form-group"><label class="form-label">ID Proof Number *</label><input type="text" id="cust-idproof" class="form-control" placeholder="Aadhaar / PAN / DL number" required/></div>
+      </form>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-secondary" onclick="Modal.close('cust-modal')">Cancel</button>
+      <button class="btn btn-primary" onclick="document.getElementById('cust-form').requestSubmit()">💾 Save Customer</button>
+    </div>
+  </div>
+</div>
+
+<!-- VIEW MODAL -->
+<div class="modal-overlay" id="view-cust-modal">
+  <div class="modal">
+    <div class="modal-header" style="background:linear-gradient(135deg,#2E7D32,#4CAF50);">
+      <div class="modal-title">👤 Customer Details</div>
+      <button class="modal-close" onclick="Modal.close('view-cust-modal')">✕</button>
+    </div>
+    <div class="modal-body" id="cust-detail-body"></div>
+  </div>
+</div>
+
+<!-- DELETE MODAL -->
+<div class="modal-overlay" id="del-cust-modal">
+  <div class="modal" style="max-width:400px;">
+    <div class="modal-header" style="background:linear-gradient(135deg,#C62828,#EF5350);"><div class="modal-title">⚠️ Delete Customer</div><button class="modal-close" onclick="Modal.close('del-cust-modal')">✕</button></div>
+    <div class="modal-body" style="text-align:center;padding:2rem;"><div style="font-size:3rem;">🗑️</div><h3 style="margin:.75rem 0 .5rem;color:var(--text-primary);">Delete Customer?</h3><p style="color:var(--text-secondary);font-size:.88rem;">Customer <strong id="del-cust-name"></strong> and all related data will be removed.</p></div>
+    <div class="modal-footer"><button class="btn btn-secondary" onclick="Modal.close('del-cust-modal')">Cancel</button><button class="btn btn-danger" id="confirm-del-cust">🗑️ Delete</button></div>
+  </div>
+</div>
+
+<script src="js/app.js"></script>
+<script src="js/customers.js"></script>
+</body>
+</html>

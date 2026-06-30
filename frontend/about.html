@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>About — Hotel Grand Management System</title>
+  <meta name="description" content="About Hotel Grand Management System — college final year project details, tech stack, and team."/>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@600;700;800&display=swap"/>
+  <link rel="stylesheet" href="css/style.css"/>
+  <style>
+    .about-hero{background:linear-gradient(135deg,#0D47A1,#1565C0,#0288D1);padding:calc(var(--topbar-h)+4rem) 2rem 4rem;text-align:center;color:#fff;}
+    .about-hero h1{font-family:'Poppins',sans-serif;font-size:2.5rem;font-weight:800;margin-bottom:.75rem;}
+    .about-hero p{font-size:1rem;opacity:.8;max-width:550px;margin:0 auto;}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.5rem;}
+    .team-card{background:#fff;border-radius:var(--radius-lg);padding:2rem 1.5rem;text-align:center;border:1px solid var(--border);box-shadow:var(--shadow-sm);transition:var(--transition);}
+    .team-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-md);}
+    .team-avatar{width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;font-size:2rem;margin:0 auto 1rem;}
+    .team-name{font-weight:700;color:var(--text-primary);margin-bottom:.25rem;}
+    .team-role{font-size:.82rem;color:var(--text-muted);}
+    .timeline{position:relative;padding-left:2rem;}
+    .timeline::before{content:'';position:absolute;left:.5rem;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--primary),var(--accent));}
+    .timeline-item{position:relative;margin-bottom:1.5rem;}
+    .timeline-dot{position:absolute;left:-1.55rem;top:.25rem;width:12px;height:12px;border-radius:50%;background:var(--primary);border:2px solid var(--accent-light);}
+    .timeline-title{font-weight:700;color:var(--text-primary);font-size:.9rem;margin-bottom:.25rem;}
+    .timeline-desc{font-size:.83rem;color:var(--text-secondary);}
+    .tech-section{background:var(--bg);}
+    .tech-row{display:flex;flex-wrap:wrap;gap:.75rem;}
+    .tech-item{display:flex;align-items:center;gap:.6rem;background:#fff;border:1px solid var(--border);border-radius:var(--radius-md);padding:.65rem 1rem;font-size:.85rem;font-weight:600;color:var(--text-primary);}
+    .tech-icon{font-size:1.2rem;}
+  </style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="navbar-brand"><div class="brand-icon">🏨</div>Hotel Grand</a>
+  <div class="navbar-menu"><a href="index.html">Home</a><a href="index.html#features">Features</a><a href="index.html#rooms">Rooms</a><a href="about.html" class="active">About</a><a href="contact.html">Contact</a></div>
+  <div class="navbar-actions"><a href="login.html" class="btn-login">🔐 Login</a></div>
+</nav>
+
+<div class="about-hero">
+  <h1>About Hotel Grand 🏨</h1>
+  <p>A comprehensive Hotel Management System built as a final-year college project using Java Spring Boot and MySQL.</p>
+</div>
+
+<section>
+  <div class="container">
+    <div class="section-title">
+      <span class="tag">📋 Project Info</span>
+      <h2>Project Overview</h2>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start;">
+      <div>
+        <p style="color:var(--text-secondary);line-height:1.8;margin-bottom:1.25rem;">The <strong>Hotel Grand Management System</strong> is a full-stack web application developed as a final-year college project. It demonstrates real-world implementation of hotel operations including room management, customer handling, booking workflows, and automated billing.</p>
+        <p style="color:var(--text-secondary);line-height:1.8;">The system follows a clean MVC architecture with a RESTful backend built in Java Spring Boot, a MySQL database for persistent storage, and a responsive HTML/CSS/JavaScript frontend with an intuitive blue-and-white design theme.</p>
+        <div style="margin-top:1.5rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem;">
+          <div style="background:var(--border-light);border-radius:var(--radius-sm);padding:.75rem 1rem;"><div style="font-size:.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">Project Year</div><div style="font-weight:700;color:var(--text-primary);">2025–2026</div></div>
+          <div style="background:var(--border-light);border-radius:var(--radius-sm);padding:.75rem 1rem;"><div style="font-size:.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">Type</div><div style="font-weight:700;color:var(--text-primary);">Final Year Project</div></div>
+          <div style="background:var(--border-light);border-radius:var(--radius-sm);padding:.75rem 1rem;"><div style="font-size:.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">Modules</div><div style="font-weight:700;color:var(--text-primary);">8 Core Modules</div></div>
+          <div style="background:var(--border-light);border-radius:var(--radius-sm);padding:.75rem 1rem;"><div style="font-size:.75rem;color:var(--text-muted);text-transform:uppercase;font-weight:600;">Database Tables</div><div style="font-weight:700;color:var(--text-primary);">5 Tables</div></div>
+        </div>
+      </div>
+      <div>
+        <h3 style="font-size:1rem;font-weight:700;color:var(--text-primary);margin-bottom:1rem;">📋 Development Timeline</h3>
+        <div class="timeline">
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-title">Phase 1 — Requirements Analysis</div><div class="timeline-desc">Identified hotel management needs, designed database schema and system modules.</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-title">Phase 2 — Database Design</div><div class="timeline-desc">Created MySQL schema with 5 normalized tables for Admin, Room, Customer, Booking, Bill.</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-title">Phase 3 — Backend Development</div><div class="timeline-desc">Built Spring Boot REST APIs with JPA repositories, service layer, and Spring Security.</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-title">Phase 4 — Frontend Development</div><div class="timeline-desc">Designed responsive HTML/CSS/JS pages with dashboard, CRUD forms, and billing system.</div></div>
+          <div class="timeline-item"><div class="timeline-dot"></div><div class="timeline-title">Phase 5 — Testing & Deployment</div><div class="timeline-desc">Unit tested, integrated, and deployed the complete system locally.</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tech-section">
+  <div class="container">
+    <div class="section-title"><span class="tag">🛠️ Technology</span><h2>Tech Stack Used</h2></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.5rem;">
+      <div><h4 style="font-size:.9rem;font-weight:700;color:var(--text-primary);margin-bottom:.85rem;">🖥️ Frontend</h4><div class="tech-row"><div class="tech-item"><span class="tech-icon">🌐</span>HTML5</div><div class="tech-item"><span class="tech-icon">🎨</span>CSS3</div><div class="tech-item"><span class="tech-icon">⚡</span>JavaScript ES6+</div></div></div>
+      <div><h4 style="font-size:.9rem;font-weight:700;color:var(--text-primary);margin-bottom:.85rem;">⚙️ Backend</h4><div class="tech-row"><div class="tech-item"><span class="tech-icon">☕</span>Java 17</div><div class="tech-item"><span class="tech-icon">🍃</span>Spring Boot</div><div class="tech-item"><span class="tech-icon">🔐</span>Spring Security</div><div class="tech-item"><span class="tech-icon">📡</span>REST API</div></div></div>
+      <div><h4 style="font-size:.9rem;font-weight:700;color:var(--text-primary);margin-bottom:.85rem;">🗃️ Database</h4><div class="tech-row"><div class="tech-item"><span class="tech-icon">🐬</span>MySQL 8.0</div><div class="tech-item"><span class="tech-icon">🔗</span>JPA/Hibernate</div><div class="tech-item"><span class="tech-icon">🛠️</span>Maven</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container">
+    <div class="section-title"><span class="tag">📦 Modules</span><h2>System Modules</h2></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;">
+      <div class="feature-card"><div class="feature-icon">🔐</div><h3>Authentication Module</h3><p>Role-based login for Admin and Staff with session management and secure logout.</p></div>
+      <div class="feature-card"><div class="feature-icon">📊</div><h3>Dashboard</h3><p>Real-time overview of hotel statistics including room status, revenue, and recent activity.</p></div>
+      <div class="feature-card"><div class="feature-icon">🛏️</div><h3>Room Management</h3><p>Complete room CRUD with support for 4 room types, pricing, and availability tracking.</p></div>
+      <div class="feature-card"><div class="feature-icon">👥</div><h3>Customer Management</h3><p>Customer registration, profile management, ID proof storage, and booking history.</p></div>
+      <div class="feature-card"><div class="feature-icon">📅</div><h3>Booking Management</h3><p>Booking workflow from reservation through check-in and check-out with availability validation.</p></div>
+      <div class="feature-card"><div class="feature-icon">🧾</div><h3>Billing System</h3><p>Automatic bill calculation with taxes, extra charges, PDF invoice download and print.</p></div>
+      <div class="feature-card"><div class="feature-icon">💳</div><h3>Payment Module</h3><p>Cash, Card, and UPI payment options with real-time payment status tracking.</p></div>
+      <div class="feature-card"><div class="feature-icon">📈</div><h3>Reports Module</h3><p>Monthly bookings chart, revenue trends, occupancy analysis, and customer analytics.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand"><div class="brand-name">🏨 Hotel Grand</div><p>College Final Year Project 2025–26</p></div>
+    <div class="footer-col"><h4>Pages</h4><ul><li><a href="index.html">Home</a></li><li><a href="login.html">Login</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></div>
+    <div class="footer-col"><h4>System</h4><ul><li><a href="rooms.html">Rooms</a></li><li><a href="booking.html">Bookings</a></li><li><a href="billing.html">Billing</a></li></ul></div>
+  </div>
+  <div class="footer-bottom"><p>© 2026 Hotel Grand Management System</p></div>
+</footer>
+</body>
+</html>
